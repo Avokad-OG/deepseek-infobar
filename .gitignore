@@ -1,0 +1,20 @@
+# Python bytecode (tests import deepseek_balance.py)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor / OS junk
+.DS_Store
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local preview screenshots
+*.png
+*.log
+
+# Never commit the widget's saved key
+deepseek-api-key
+*.key
