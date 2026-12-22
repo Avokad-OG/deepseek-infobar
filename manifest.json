@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "avokad.deepseek",
+  "name": "DeepSeek Balance",
+  "version": "1.0.0",
+  "author": "avokad",
+  "license": "MIT",
+  "description": "Shows whether DeepSeek API pricing is currently in its peak or off-peak window, and your current prepaid API balance.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "DeepSeek Balance",
+    "description": "DeepSeek API peak or off-peak status and current prepaid balance.",
+    "category": "AI",
+    "aliases": [
+      "deepseek",
+      "api balance",
+      "peak pricing"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "autoRefresh": true,
+      "refreshIntervalSec": 900,
+      "readStoredKeys": true,
+      "currency": "auto"
+    },
+    "schema": [
+      {
+        "key": "autoRefresh",
+        "type": "boolean",
+        "label": "Refresh balance automatically",
+        "defaultValue": true,
+        "description": "Checks https://api.deepseek.com/user/balance in the background. Turn off to check only from the popup or by right-clicking."
+      },
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Automatic refresh interval (seconds)",
+        "min": 60,
+        "max": 3600,
+        "step": 60,
+        "defaultValue": 900
+      },
+      {
+        "key": "readStoredKeys",
+        "type": "boolean",
+        "label": "Read DeepSeek keys saved by pi, omp, OpenCode, or DeepSeek Harness",
+        "defaultValue": true,
+        "description": "Read-only. A key saved in this widget or DEEPSEEK_API_KEY in the environment is always checked first."
+      },
+      {
+        "key": "currency",
+        "type": "enum",
+        "label": "Balance to show in the bar",
+        "options": [
+          "auto",
+          "USD",
+          "CNY"
+        ],
+        "defaultValue": "auto",
+        "description": "Auto shows the funded currency, falling back to the first one DeepSeek returns."
+      }
+    ]
+  }
+}
